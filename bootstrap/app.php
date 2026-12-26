@@ -14,7 +14,7 @@ $app = new Container();
 \App\Support\Facade::setFacadeApplication($app);
 
 // 3. Create .env file based on .env.example if it doesn't exist
-if (!file_exists(__DIR__. '/../.env' && file_exists(__DIR__ . '/../.env.example'))) {
+if (!file_exists(__DIR__. '/../.env') && file_exists(__DIR__ . '/../.env.example')) {
     copy(__DIR__ . '/../.env.example', __DIR__ . '/../.env');
 }
 
