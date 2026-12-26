@@ -22,7 +22,8 @@ if (!function_exists('config')) {
 if (!function_exists('env')) {
     function env(string $key, mixed $default = null)
     {
-        $value = getenv($key);
+        // phpdotenv fills $_ENV; getenv() only sees real environment variables
+        $value = $_ENV[$key] ?? getenv($key);
         return $value === false ? $default : $value;
     }
 }

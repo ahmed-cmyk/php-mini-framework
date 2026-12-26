@@ -6,21 +6,18 @@ use App\Core\Container;
 
 class DB
 {
-    private static ?Connection $connection;
-    protected static ?QueryBuilder $queryBuilder = null;
+    private Connection $connection;
 
-    public function __construct(protected Container $app)
+    public function __construct(Container $app)
     {
         $this->connection = $app->get('db');
     }
 
-    public static function table(string $table, array $config): QueryBuilder
+    public function table(string $table): QueryBuilder
     {
-        if (!self::$queryBuilder) {
-            $pdo = self::$connection->getConnectionObject();
-            self::$queryBuilder = new QueryBuilder($pdo);
-        }
+        // A fresh builder per query, so conditions never leak between queries
+        $builder = new QueryBuilder($this->connection->getConnectionObject());
 
-        return self::$queryBuilder->table($table);
+        return $builder->table($table);
     }
 }

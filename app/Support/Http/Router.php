@@ -7,11 +7,10 @@ class Router extends Route
     public function dispatch(Request $request): mixed
     {
         $method = $request->method();
-        $uri = $request->uri();
+        $uri = parse_url($request->uri(), PHP_URL_PATH);
 
         if (!isset($this->routes[$method][$uri])) {
-            http_response_code(404);
-            return "404 not found: {$uri}";
+            return new Response("404 not found: {$uri}", 404, ['Content-Type' => 'text/plain; charset=UTF-8']);
         }
 
         $route = $this->routes[$method][$uri];

@@ -8,8 +8,7 @@ class Kernel
     private $router;
 
     protected array $middleware = [
-        \App\Middleware\AuthMiddleware::class,
-        \App\Middleware\VerifyCsrfToken::class,
+        // Add middleware class names here; they run in order before the route
     ];
 
     public function __construct(Request $request, $router)
